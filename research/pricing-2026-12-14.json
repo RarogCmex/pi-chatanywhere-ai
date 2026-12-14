@@ -1,0 +1,1308 @@
+{
+  "docDate": "2026-12-14",
+  "listingDate": "2026-12-14",
+  "rows": [
+    {
+      "id": "claude-fable-5",
+      "name": "claude-fable-5",
+      "context": 200000,
+      "max": 32000,
+      "image": true,
+      "capsNote": "200K-class Claude family",
+      "cnyInput": 50,
+      "cnyOutput": 250,
+      "tiers": [],
+      "free": false,
+      "docNote": "claude的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "claude-fable-5-1",
+      "name": "claude-fable-5-1",
+      "context": 200000,
+      "max": 32000,
+      "image": true,
+      "capsNote": "200K-class Claude family",
+      "cnyInput": 50,
+      "cnyOutput": 250,
+      "tiers": [],
+      "free": false,
+      "docNote": "claude的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "claude-fable-5-2",
+      "name": "claude-fable-5-2",
+      "context": 200000,
+      "max": 32000,
+      "image": true,
+      "capsNote": "200K-class Claude family",
+      "cnyInput": 40,
+      "cnyOutput": 200,
+      "tiers": [],
+      "free": false,
+      "docNote": "claude的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "claude-haiku-4-5-20251001",
+      "name": "claude-haiku-4-5-20251001",
+      "context": 200000,
+      "max": 32000,
+      "image": true,
+      "capsNote": "200K-class Claude family",
+      "cnyInput": 5,
+      "cnyOutput": 25,
+      "tiers": [],
+      "free": false,
+      "docNote": "claude的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "name": "claude-haiku-5-5",
+      "context": 200000,
+      "max": 32000,
+      "image": true,
+      "capsNote": "200K-class Claude family",
+      "cnyInput": 0.5,
+      "cnyOutput": 2.5,
+      "tiers": [
+        {
+          "above": 100000,
+          "input": 2.5,
+          "output": 12.5
+        }
+      ],
+      "free": false,
+      "docNote": "claude的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "claude-opus-4-5-20251101",
+      "name": "claude-opus-4-5-20251101",
+      "context": 200000,
+      "max": 32000,
+      "image": true,
+      "capsNote": "200K-class Claude family",
+      "cnyInput": 25,
+      "cnyOutput": 125,
+      "tiers": [],
+      "free": false,
+      "docNote": "claude的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "claude-opus-4-6",
+      "name": "claude-opus-4-6",
+      "context": 200000,
+      "max": 32000,
+      "image": true,
+      "capsNote": "200K-class Claude family",
+      "cnyInput": 25,
+      "cnyOutput": 125,
+      "tiers": [],
+      "free": false,
+      "docNote": "claude的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "claude-opus-4-7",
+      "name": "claude-opus-4-7",
+      "context": 200000,
+      "max": 32000,
+      "image": true,
+      "capsNote": "200K-class Claude family",
+      "cnyInput": 25,
+      "cnyOutput": 125,
+      "tiers": [],
+      "free": false,
+      "docNote": "claude的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "claude-opus-4-8",
+      "name": "claude-opus-4-8",
+      "context": 200000,
+      "max": 32000,
+      "image": true,
+      "capsNote": "200K-class Claude family",
+      "cnyInput": 25,
+      "cnyOutput": 125,
+      "tiers": [],
+      "free": false,
+      "docNote": "claude的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "claude-opus-5",
+      "name": "claude-opus-5",
+      "context": 200000,
+      "max": 32000,
+      "image": true,
+      "capsNote": "200K-class Claude family",
+      "cnyInput": 25,
+      "cnyOutput": 125,
+      "tiers": [],
+      "free": false,
+      "docNote": "claude的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "claude-opus-5-5",
+      "name": "claude-opus-5-5",
+      "context": 200000,
+      "max": 32000,
+      "image": true,
+      "capsNote": "200K-class Claude family",
+      "cnyInput": 20,
+      "cnyOutput": 100,
+      "tiers": [],
+      "free": false,
+      "docNote": "claude的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "claude-sonnet-4-5-20250929",
+      "name": "claude-sonnet-4-5-20250929",
+      "context": 200000,
+      "max": 32000,
+      "image": true,
+      "capsNote": "200K-class Claude family",
+      "cnyInput": 15,
+      "cnyOutput": 75,
+      "tiers": [],
+      "free": false,
+      "docNote": "claude的模型, 此模型由第三方供应商提供，现在使用的为Claude code的逆向或官方逆向的渠道。"
+    },
+    {
+      "id": "claude-sonnet-4-6",
+      "name": "claude-sonnet-4-6",
+      "context": 200000,
+      "max": 32000,
+      "image": true,
+      "capsNote": "200K-class Claude family",
+      "cnyInput": 15,
+      "cnyOutput": 75,
+      "tiers": [],
+      "free": false,
+      "docNote": "claude的模型, 此模型由第三方供应商提供，现在使用的为Claude code的逆向或官方逆向的渠道。"
+    },
+    {
+      "id": "claude-sonnet-5",
+      "name": "claude-sonnet-5",
+      "context": 200000,
+      "max": 32000,
+      "image": true,
+      "capsNote": "200K-class Claude family",
+      "cnyInput": 10,
+      "cnyOutput": 50,
+      "tiers": [],
+      "free": false,
+      "docNote": "claude的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "name": "claude-sonnet-5-5",
+      "context": 200000,
+      "max": 32000,
+      "image": true,
+      "capsNote": "200K-class Claude family",
+      "cnyInput": 10,
+      "cnyOutput": 50,
+      "tiers": [],
+      "free": false,
+      "docNote": "claude的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "deepseek-chat",
+      "name": "deepseek-chat",
+      "context": 128000,
+      "max": 8192,
+      "image": false,
+      "capsNote": "DeepSeek: 128K in / 8K out",
+      "cnyInput": 1.2,
+      "cnyOutput": 1.8,
+      "tiers": [],
+      "free": true,
+      "answeredAs": "deepseek-v4-flash-0731",
+      "docNote": "deepseek的聊天模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "deepseek-r1",
+      "name": "deepseek-r1",
+      "context": 128000,
+      "max": 8192,
+      "image": false,
+      "capsNote": "DeepSeek: 128K in / 8K out",
+      "cnyInput": 2.4,
+      "cnyOutput": 9.6,
+      "tiers": [],
+      "free": false,
+      "docNote": "deepseek的思考R1模型, 此模型由第三方(火山引擎)供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "deepseek-reasoner",
+      "name": "deepseek-reasoner",
+      "context": 128000,
+      "max": 8192,
+      "image": false,
+      "capsNote": "DeepSeek: 128K in / 8K out",
+      "cnyInput": 2.4,
+      "cnyOutput": 9.6,
+      "tiers": [],
+      "free": false,
+      "docNote": "deepseek的思考R1模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "deepseek-v3.2",
+      "name": "deepseek-v3.2",
+      "context": 128000,
+      "max": 8192,
+      "image": false,
+      "capsNote": "DeepSeek: 128K in / 8K out",
+      "cnyInput": 1.2,
+      "cnyOutput": 1.8,
+      "tiers": [],
+      "free": true,
+      "docNote": "deepseek的聊天模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "name": "deepseek-v4-pro",
+      "context": 128000,
+      "max": 8192,
+      "image": false,
+      "capsNote": "DeepSeek: 128K in / 8K out",
+      "cnyInput": 4.5,
+      "cnyOutput": 13.5,
+      "tiers": [],
+      "free": true,
+      "answeredAs": "vanchin/deepseek-v4-pro-0813",
+      "docNote": "此价格为低谷价格高峰价格请查看顶部新版本价格页面, deepseek的聊天模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "deepseek-v4.1-flash",
+      "name": "deepseek-v4.1-flash",
+      "context": 128000,
+      "max": 8192,
+      "image": false,
+      "capsNote": "DeepSeek: 128K in / 8K out",
+      "cnyInput": 0.8,
+      "cnyOutput": 3.2,
+      "tiers": [],
+      "free": true,
+      "docNote": "此价格为低谷价格高峰价格请查看顶部新版本价格页面, deepseek的聊天模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "deepseek-v4.1-flash-1017",
+      "name": "deepseek-v4.1-flash-1017",
+      "context": 128000,
+      "max": 8192,
+      "image": false,
+      "capsNote": "DeepSeek: 128K in / 8K out",
+      "cnyInput": 0.8,
+      "cnyOutput": 3.2,
+      "tiers": [],
+      "free": true,
+      "docNote": "此价格为低谷价格高峰价格请查看顶部新版本价格页面, deepseek的聊天模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "gemini-2.5-flash",
+      "name": "gemini-2.5-flash",
+      "context": 1000000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "1M-class Gemini family",
+      "cnyInput": 1.2,
+      "cnyOutput": 10,
+      "tiers": [],
+      "free": false,
+      "docNote": "Google Gemini 的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "gemini-2.5-flash-lite",
+      "name": "gemini-2.5-flash-lite",
+      "context": 1000000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "1M-class Gemini family",
+      "cnyInput": 0.4,
+      "cnyOutput": 1.6,
+      "tiers": [],
+      "free": false,
+      "docNote": "Google Gemini 的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "gemini-3-flash-preview",
+      "name": "gemini-3-flash-preview",
+      "context": 1000000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "1M-class Gemini family",
+      "cnyInput": 2,
+      "cnyOutput": 12,
+      "tiers": [],
+      "free": false,
+      "docNote": "Google Gemini 的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "gemini-3-pro-preview",
+      "name": "gemini-3-pro-preview",
+      "context": 1000000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "1M-class Gemini family",
+      "cnyInput": 8,
+      "cnyOutput": 48,
+      "tiers": [],
+      "free": false,
+      "docNote": "Google Gemini 的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "gemini-3.1-flash-lite-preview",
+      "name": "gemini-3.1-flash-lite-preview",
+      "context": 1000000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "1M-class Gemini family",
+      "cnyInput": 1,
+      "cnyOutput": 6,
+      "tiers": [],
+      "free": false,
+      "docNote": "Google Gemini 的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "gemini-3.1-pro-preview",
+      "name": "gemini-3.1-pro-preview",
+      "context": 1000000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "1M-class Gemini family",
+      "cnyInput": 8,
+      "cnyOutput": 48,
+      "tiers": [],
+      "free": false,
+      "docNote": "Google Gemini 的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "name": "gemini-3.5-flash",
+      "context": 1000000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "1M-class Gemini family",
+      "cnyInput": 7.5,
+      "cnyOutput": 45,
+      "tiers": [],
+      "free": false,
+      "docNote": "Google Gemini 的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "name": "gemini-3.5-flash-lite",
+      "context": 1000000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "1M-class Gemini family",
+      "cnyInput": 1.2,
+      "cnyOutput": 10,
+      "tiers": [],
+      "free": false,
+      "docNote": "Google Gemini 的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "gemini-3.6-flash",
+      "name": "gemini-3.6-flash",
+      "context": 1000000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "1M-class Gemini family",
+      "cnyInput": 6,
+      "cnyOutput": 30,
+      "tiers": [],
+      "free": false,
+      "docNote": "Google Gemini 的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "gemini-3.7-flash",
+      "name": "gemini-3.7-flash",
+      "context": 1000000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "1M-class Gemini family",
+      "cnyInput": 3,
+      "cnyOutput": 15,
+      "tiers": [],
+      "free": false,
+      "docNote": "Google Gemini 的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "name": "gemini-3.8-flash",
+      "context": 1000000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "1M-class Gemini family",
+      "cnyInput": 3,
+      "cnyOutput": 15,
+      "tiers": [],
+      "free": false,
+      "docNote": "Google Gemini 的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "glm-4",
+      "name": "glm-4",
+      "context": 131072,
+      "max": 16384,
+      "image": false,
+      "capsNote": "GLM family",
+      "cnyInput": 6.4,
+      "cnyOutput": 22.4,
+      "tiers": [],
+      "free": false,
+      "docNote": "glm模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "glm-5.1",
+      "name": "glm-5.1",
+      "context": 131072,
+      "max": 16384,
+      "image": false,
+      "capsNote": "GLM family",
+      "cnyInput": 3.6,
+      "cnyOutput": 14.4,
+      "tiers": [],
+      "free": false,
+      "docNote": "glm模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "glm-5.2",
+      "name": "glm-5.2",
+      "context": 131072,
+      "max": 16384,
+      "image": false,
+      "capsNote": "GLM family",
+      "cnyInput": 6.4,
+      "cnyOutput": 22.4,
+      "tiers": [],
+      "free": false,
+      "docNote": "glm模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "glm-5.3",
+      "name": "glm-5.3",
+      "context": 131072,
+      "max": 16384,
+      "image": false,
+      "capsNote": "GLM family",
+      "cnyInput": 6.4,
+      "cnyOutput": 22.4,
+      "tiers": [],
+      "free": false,
+      "docNote": "glm模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "glm-5.3-flash",
+      "name": "glm-5.3-flash",
+      "context": 131072,
+      "max": 16384,
+      "image": false,
+      "capsNote": "GLM family",
+      "cnyInput": 0.7200000000000001,
+      "cnyOutput": 2.52,
+      "tiers": [],
+      "free": false,
+      "docNote": "glm模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。因供应商价格较高，目前与官方同价；叠加充值优惠后，最低折扣相当于官方价9折。"
+    },
+    {
+      "id": "gpt-4.1",
+      "name": "gpt-4.1",
+      "context": 1047576,
+      "max": 32768,
+      "image": true,
+      "capsNote": "docs: 1M in / 32K out",
+      "cnyInput": 14,
+      "cnyOutput": 56,
+      "tiers": [],
+      "free": true,
+      "docNote": "OpenAI最新推出的模型 在编码、指令跟踪和长上下文方面都有重大改进1M输入32k输出 指向gpt-4.1-2025-04-14"
+    },
+    {
+      "id": "gpt-4.1-2025-04-14",
+      "name": "gpt-4.1-2025-04-14",
+      "context": 1047576,
+      "max": 32768,
+      "image": true,
+      "capsNote": "docs: 1M in / 32K out",
+      "cnyInput": 14,
+      "cnyOutput": 56,
+      "tiers": [],
+      "free": false,
+      "docNote": "OpenAI最新推出的模型 在编码、指令跟踪和长上下文方面都有重大改进1M输入32k输出"
+    },
+    {
+      "id": "gpt-4.1-mini",
+      "name": "gpt-4.1-mini",
+      "context": 1047576,
+      "max": 32768,
+      "image": true,
+      "capsNote": "docs: 1M in / 32K out",
+      "cnyInput": 2.8,
+      "cnyOutput": 11.2,
+      "tiers": [],
+      "free": true,
+      "docNote": "OpenAI最新推出的模型 在编码、指令跟踪和长上下文方面都有重大改进1M输入32k输出 指向gpt-4.1-mini-2025-04-14"
+    },
+    {
+      "id": "gpt-4.1-mini-2025-04-14",
+      "name": "gpt-4.1-mini-2025-04-14",
+      "context": 1047576,
+      "max": 32768,
+      "image": true,
+      "capsNote": "docs: 1M in / 32K out",
+      "cnyInput": 2.8,
+      "cnyOutput": 11.2,
+      "tiers": [],
+      "free": false,
+      "docNote": "OpenAI最新推出的模型 在编码、指令跟踪和长上下文方面都有重大改进1M输入32k输出"
+    },
+    {
+      "id": "gpt-4o",
+      "name": "gpt-4o",
+      "context": 128000,
+      "max": 16384,
+      "image": true,
+      "capsNote": "OpenAI: 128K in / 16K out",
+      "cnyInput": 17.5,
+      "cnyOutput": 70,
+      "tiers": [],
+      "free": true,
+      "docNote": "Openai 价格更低, 速度更快更聪明,指向最新版的4o版本"
+    },
+    {
+      "id": "gpt-4o-2024-11-20",
+      "name": "gpt-4o-2024-11-20",
+      "context": 128000,
+      "max": 16384,
+      "image": true,
+      "capsNote": "OpenAI: 128K in / 16K out",
+      "cnyInput": 17.5,
+      "cnyOutput": 70,
+      "tiers": [],
+      "free": false,
+      "docNote": "Openai 2024-11-20出的gpt-4o模型, 该模型的创意写作能力得到了提升一更自然、更有吸引力、更有针对性的写作"
+    },
+    {
+      "id": "gpt-4o-mini",
+      "name": "gpt-4o-mini",
+      "context": 128000,
+      "max": 16384,
+      "image": true,
+      "capsNote": "OpenAI: 128K in / 16K out",
+      "cnyInput": 1.05,
+      "cnyOutput": 4.2,
+      "tiers": [],
+      "free": true,
+      "answeredAs": "gpt-4o-mini-2024-07-18",
+      "docNote": "输出质量在3.5之上4o之下, 并且支持读图"
+    },
+    {
+      "id": "gpt-5",
+      "name": "gpt-5",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 8.75,
+      "cnyOutput": 70,
+      "tiers": [],
+      "free": true,
+      "docNote": "GPT-5 是用于跨领域编码、推理和代理任务的旗舰模型"
+    },
+    {
+      "id": "gpt-5-mini",
+      "name": "gpt-5-mini",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 1.75,
+      "cnyOutput": 14,
+      "tiers": [],
+      "free": true,
+      "answeredAs": "gpt-5-mini-2025-08-07",
+      "docNote": "GPT-5 mini 是 GPT-5 的一个更快、更经济的版本。它非常适合执行定义明确的任务和精准的提示"
+    },
+    {
+      "id": "gpt-5-nano",
+      "name": "gpt-5-nano",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 0.35,
+      "cnyOutput": 2.8,
+      "tiers": [],
+      "free": true,
+      "answeredAs": "gpt-5-nano-2025-08-07",
+      "docNote": "GPT-5 Nano 是速度最快、成本最低的 GPT-5 版本。它非常适合摘要和分类任务"
+    },
+    {
+      "id": "gpt-5.1",
+      "name": "gpt-5.1",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 8.75,
+      "cnyOutput": 70,
+      "tiers": [],
+      "free": true,
+      "docNote": "用于编码和智能体任务的旗舰模型，它具备可配置的推理和非推理能力"
+    },
+    {
+      "id": "gpt-5.1-2025-11-13",
+      "name": "gpt-5.1-2025-11-13",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 8.75,
+      "cnyOutput": 70,
+      "tiers": [],
+      "free": false,
+      "docNote": "用于编码和智能体任务的旗舰模型，它具备可配置的推理和非推理能力"
+    },
+    {
+      "id": "gpt-5.2",
+      "name": "gpt-5.2",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 12.25,
+      "cnyOutput": 98,
+      "tiers": [],
+      "free": true,
+      "docNote": "面向各行各业的编码和智能体任务的旗舰模型"
+    },
+    {
+      "id": "gpt-5.2-2025-12-11",
+      "name": "gpt-5.2-2025-12-11",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 12.25,
+      "cnyOutput": 98,
+      "tiers": [],
+      "free": false,
+      "docNote": "面向各行各业的编码和智能体任务的旗舰模型"
+    },
+    {
+      "id": "gpt-5.2-pro",
+      "name": "gpt-5.2-pro",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 147,
+      "cnyOutput": 1176,
+      "tiers": [],
+      "free": false,
+      "docNote": "目前仅在响应 API 中可用，用于支持在响应 API 请求之前进行多轮模型交互。此模型回复较慢比较长的问题不建议使用有可能会超时。"
+    },
+    {
+      "id": "gpt-5.2-pro-2025-12-11",
+      "name": "gpt-5.2-pro-2025-12-11",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 147,
+      "cnyOutput": 1176,
+      "tiers": [],
+      "free": false,
+      "docNote": "目前仅在响应 API 中可用，用于支持在响应 API 请求之前进行多轮模型交互。此模型回复较慢比较长的问题不建议使用有可能会超时"
+    },
+    {
+      "id": "gpt-5.4",
+      "name": "gpt-5.4",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 17.5,
+      "cnyOutput": 105,
+      "tiers": [
+        {
+          "above": 272000,
+          "input": 35,
+          "output": 157.5
+        }
+      ],
+      "free": true,
+      "docNote": "用于处理复杂专业工作的前沿模型"
+    },
+    {
+      "id": "gpt-5.4-2026-03-05",
+      "name": "gpt-5.4-2026-03-05",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 17.5,
+      "cnyOutput": 105,
+      "tiers": [],
+      "free": false,
+      "docNote": "openai最新推出的面向各行各业的编码和智能体任务的旗舰模型"
+    },
+    {
+      "id": "gpt-5.4-mini",
+      "name": "gpt-5.4-mini",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 5.25,
+      "cnyOutput": 31.5,
+      "tiers": [],
+      "free": true,
+      "docNote": "openai2026年3月17日为止最强大的编码、计算机使用和子代理迷你模型"
+    },
+    {
+      "id": "gpt-5.4-mini-2026-03-17",
+      "name": "gpt-5.4-mini-2026-03-17",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 5.25,
+      "cnyOutput": 31.5,
+      "tiers": [],
+      "free": false,
+      "docNote": "openai2026年3月17日为止最强大的编码、计算机使用和子代理迷你模型"
+    },
+    {
+      "id": "gpt-5.4-nano",
+      "name": "gpt-5.4-nano",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 1.4,
+      "cnyOutput": 8.75,
+      "tiers": [],
+      "free": true,
+      "docNote": "openai最便宜的GPT-5.4级型号，适用于简单的高容量任务"
+    },
+    {
+      "id": "gpt-5.4-nano-2026-03-17",
+      "name": "gpt-5.4-nano-2026-03-17",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 1.4,
+      "cnyOutput": 8.75,
+      "tiers": [],
+      "free": false,
+      "docNote": "openai最便宜的GPT-5.4级型号，适用于简单的高容量任务"
+    },
+    {
+      "id": "gpt-5.5",
+      "name": "gpt-5.5",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 35,
+      "cnyOutput": 210,
+      "tiers": [
+        {
+          "above": 272000,
+          "input": 70,
+          "output": 315
+        }
+      ],
+      "free": true,
+      "docNote": "openai最新的前沿模型，专为处理最复杂的专业工作而设计"
+    },
+    {
+      "id": "gpt-5.6-luna",
+      "name": "gpt-5.6-luna",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 1.4,
+      "cnyOutput": 8.4,
+      "tiers": [
+        {
+          "above": 272000,
+          "input": 2.8,
+          "output": 12.6
+        }
+      ],
+      "free": true,
+      "docNote": "GPT-5.6 Luna 专为对成本要求高、处理量大的工作负载而设计。它大致相当于早期 GPT-5 系列中使用的 nano 模型层级。"
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "name": "gpt-5.6-sol",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 35,
+      "cnyOutput": 210,
+      "tiers": [
+        {
+          "above": 272000,
+          "input": 70,
+          "output": 315
+        }
+      ],
+      "free": true,
+      "docNote": "GPT-5.6 Sol 是 GPT-5.6 系列中的前沿模型。它大致对应于早期 GPT-5 系列中使用的无后缀模型层级"
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "name": "gpt-5.6-terra",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 14,
+      "cnyOutput": 84,
+      "tiers": [
+        {
+          "above": 272000,
+          "input": 28,
+          "output": 126
+        }
+      ],
+      "free": true,
+      "docNote": "GPT-5.6 Terra 专为兼顾智能和成本的工作负载而设计。它大致相当于早期 GPT-5 系列中使用的mini模型级别。"
+    },
+    {
+      "id": "gpt-6-astra",
+      "name": "gpt-6-astra",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 70,
+      "cnyOutput": 350,
+      "tiers": [
+        {
+          "above": 272000,
+          "input": 140,
+          "output": 525
+        }
+      ],
+      "free": true,
+      "docNote": "最强大的模型，专为最具挑战性的端到端工作而设计"
+    },
+    {
+      "id": "gpt-6-luna",
+      "name": "gpt-6-luna",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 0.7,
+      "cnyOutput": 3.5,
+      "tiers": [
+        {
+          "above": 272000,
+          "input": 1.4,
+          "output": 5.25
+        }
+      ],
+      "free": true,
+      "docNote": "编辑现有文件，提取字段，并对常规请求进行分类。"
+    },
+    {
+      "id": "gpt-6-sol",
+      "name": "gpt-6-sol",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 14,
+      "cnyOutput": 70,
+      "tiers": [
+        {
+          "above": 272000,
+          "input": 28,
+          "output": 105
+        }
+      ],
+      "free": true,
+      "docNote": "专为支持复杂的编码和智能体工作流程而打造。"
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "name": "gpt-6.1-sol",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 14,
+      "cnyOutput": 70,
+      "tiers": [
+        {
+          "above": 272000,
+          "input": 28,
+          "output": 105
+        }
+      ],
+      "free": true,
+      "docNote": "接近astra的性能，以较低的成本完成复杂的工作。"
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "name": "gpt-6.1-terra",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 7,
+      "cnyOutput": 35,
+      "tiers": [
+        {
+          "above": 272000,
+          "input": 14,
+          "output": 52.5
+        }
+      ],
+      "free": true,
+      "docNote": "浏览桌面应用程序，编写简洁的摘要，并修复范围狭窄的错误。"
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "name": "gpt-6.2-astra",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 56,
+      "cnyOutput": 280,
+      "tiers": [
+        {
+          "above": 272000,
+          "input": 112,
+          "output": 420
+        }
+      ],
+      "free": true,
+      "docNote": "按照模板创建幻灯片和电子表格，分析科学数据，设计复杂的3D零件。"
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "name": "gpt-6.2-sol",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 14,
+      "cnyOutput": 70,
+      "tiers": [
+        {
+          "above": 272000,
+          "input": 28,
+          "output": 105
+        }
+      ],
+      "free": true,
+      "docNote": "编写和测试代码，起草清晰的文档，并完成跨应用程序的多步骤工作流程。"
+    },
+    {
+      "id": "gpt-oss-120b",
+      "name": "gpt-oss-120b",
+      "context": 131072,
+      "max": 16384,
+      "image": false,
+      "capsNote": "open-weights family",
+      "cnyInput": 4.4,
+      "cnyOutput": 17.6,
+      "tiers": [],
+      "free": false,
+      "docNote": "OpenAI最新推出的开源模型"
+    },
+    {
+      "id": "gpt-oss-20b",
+      "name": "gpt-oss-20b",
+      "context": 131072,
+      "max": 16384,
+      "image": false,
+      "capsNote": "open-weights family",
+      "cnyInput": 0.8,
+      "cnyOutput": 3.2,
+      "tiers": [],
+      "free": false,
+      "docNote": "OpenAI最新推出的开源模型"
+    },
+    {
+      "id": "hy4-preview",
+      "name": "hy4-preview",
+      "context": 131072,
+      "max": 8192,
+      "image": false,
+      "capsNote": "Hunyuan family",
+      "cnyInput": 6,
+      "cnyOutput": 18,
+      "tiers": [],
+      "free": false,
+      "docNote": "minimax的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "kimi-k3",
+      "name": "kimi-k3",
+      "context": 262144,
+      "max": 16384,
+      "image": false,
+      "capsNote": "Kimi family",
+      "cnyInput": 14,
+      "cnyOutput": 70,
+      "tiers": [],
+      "free": false,
+      "docNote": "kimi的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "name": "kimi-k3.1-pro",
+      "context": 262144,
+      "max": 16384,
+      "image": false,
+      "capsNote": "Kimi family",
+      "cnyInput": 9.1,
+      "cnyOutput": 47.6,
+      "tiers": [],
+      "free": false,
+      "docNote": "kimi的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "minimax-m3",
+      "name": "minimax-m3",
+      "context": 204800,
+      "max": 16384,
+      "image": false,
+      "capsNote": "MiniMax family",
+      "cnyInput": 1.6800000000000002,
+      "cnyOutput": 6.720000000000001,
+      "tiers": [],
+      "free": false,
+      "docNote": "minimax的模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "qwen3.5-397b-a17b",
+      "name": "qwen3.5-397b-a17b",
+      "context": 131072,
+      "max": 16384,
+      "image": false,
+      "capsNote": "Qwen family",
+      "cnyInput": 0.8400000000000001,
+      "cnyOutput": 5.04,
+      "tiers": [
+        {
+          "above": 128000,
+          "input": 2.1,
+          "output": 12.6
+        }
+      ],
+      "free": false,
+      "docNote": "qwen的模型, 此模型阶梯定价具体定价请查看文档最后的注释,此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "qwen3.5-plus",
+      "name": "qwen3.5-plus",
+      "context": 131072,
+      "max": 16384,
+      "image": false,
+      "capsNote": "Qwen family",
+      "cnyInput": 0.5599999999999999,
+      "cnyOutput": 3.3600000000000003,
+      "tiers": [
+        {
+          "above": 128000,
+          "input": 1.4,
+          "output": 8.4
+        },
+        {
+          "above": 256000,
+          "input": 2.8,
+          "output": 16.8
+        }
+      ],
+      "free": false,
+      "docNote": "qwen的模型, 此模型阶梯定价具体定价请查看文档最后的注释,此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "qwen3.8-max",
+      "name": "qwen3.8-max",
+      "context": 131072,
+      "max": 16384,
+      "image": false,
+      "capsNote": "Qwen family",
+      "cnyInput": 10.8,
+      "cnyOutput": 32.4,
+      "tiers": [],
+      "free": false,
+      "docNote": "qwen的开源模型, 此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "qwen4-max",
+      "name": "qwen4-max",
+      "context": 131072,
+      "max": 16384,
+      "image": false,
+      "capsNote": "Qwen family",
+      "cnyInput": 8,
+      "cnyOutput": 24,
+      "tiers": [],
+      "free": false,
+      "docNote": "此模型由第三方供应商提供，有小概率可能会出现响应速度较慢或报错的情况。"
+    },
+    {
+      "id": "gpt-3.5-turbo",
+      "name": "gpt-3.5-turbo",
+      "context": 16385,
+      "max": 4096,
+      "image": false,
+      "capsNote": "OpenAI: 16K in / 4K out",
+      "cnyInput": 0,
+      "cnyOutput": 0,
+      "tiers": [],
+      "free": true,
+      "answeredAs": "gpt-4o-mini-2024-07-18",
+      "docNote": ""
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "name": "gpt-6.3-astra",
+      "context": 400000,
+      "max": 32768,
+      "image": true,
+      "capsNote": "400K-class family (docs price a 272K band boundary)",
+      "cnyInput": 0,
+      "cnyOutput": 0,
+      "tiers": [],
+      "free": true,
+      "docNote": ""
+    }
+  ],
+  "excluded": [
+    {
+      "id": "gemini-2.5-flash-image-preview",
+      "reason": "non-chat modality (regex)"
+    },
+    {
+      "id": "gemini-3.1-flash-image-preview",
+      "reason": "non-chat modality (regex)"
+    },
+    {
+      "id": "gpt-4.1-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "gpt-4.1-mini-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "gpt-4o-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "gpt-4o-mini-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "gpt-5-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "gpt-5-mini-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "gpt-5-nano-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "gpt-5-search-api",
+      "reason": "search model — billed per search on top of tokens; not a chat model"
+    },
+    {
+      "id": "gpt-5.2-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "gpt-5.4-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "gpt-5.4-mini-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "gpt-5.4-nano-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "gpt-5.5-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "gpt-5.6-luna-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "gpt-5.6-sol-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "gpt-5.6-terra-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "gpt-6-astra-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "gpt-6-luna-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "gpt-6-sol-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "gpt-6.1-sol-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "gpt-6.2-astra-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "gpt-6.2-sol-ca",
+      "reason": "duplicate channel of the same model at ~half price (third-party line); excluded to keep the picker meaningful — pass the id explicitly with --model if you want it"
+    },
+    {
+      "id": "o3",
+      "reason": "o-series: not probed for max_tokens vs max_completion_tokens; the wrong field 400s on real o-series"
+    },
+    {
+      "id": "o3-mini",
+      "reason": "o-series: not probed for max_tokens vs max_completion_tokens; the wrong field 400s on real o-series"
+    },
+    {
+      "id": "o4-mini",
+      "reason": "o-series: not probed for max_tokens vs max_completion_tokens; the wrong field 400s on real o-series"
+    },
+    {
+      "id": "text-embedding-3-small",
+      "reason": "non-chat modality (regex, from the live listing)"
+    },
+    {
+      "id": "text-embedding-ada-002",
+      "reason": "non-chat modality (regex, from the live listing)"
+    },
+    {
+      "id": "text-embedding-3-large",
+      "reason": "non-chat modality (regex, from the live listing)"
+    }
+  ]
+}

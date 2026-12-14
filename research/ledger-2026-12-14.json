@@ -1,0 +1,406 @@
+{
+  "date": "2026-12-14T07:48:25.673629+00:00",
+  "key_prefix": "sk-tqC…",
+  "note": "ACCEPTED rows are billed; REJECTED rows are free by construction. Cap oracles were driven with a raw curl body, not pi's adapter (L49).",
+  "rows": [
+    {
+      "probe": "auth-oracle: impossible id",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/chat/completions",
+      "req": {
+        "model": "chatanywhere-probe-no-such-model-xyz",
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "max_tokens": 1
+      },
+      "status": 403,
+      "ms": 448,
+      "resp": "{\"error\":{\"message\":\"免费API仅可使用免费模型目录中的模型，请通过 /models 接口查看当前可用模型。如有更多需求，请访问 https://chatanywhere.tech/ 购买付费API。Free API keys may only use models in the free model catalog. Use the /models endpoint to view currently available models, or visit https://chatanywhere.tech/ to purchase a premium key.(当前请求使用的ApiKey: sk-tq****yfe)【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"403 FORBIDDEN\"}}",
+      "class": "FREE-REJECTED"
+    },
+    {
+      "probe": "auth control: garbage key",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/chat/completions",
+      "req": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "max_tokens": 1
+      },
+      "status": 401,
+      "ms": 453,
+      "resp": "{\"error\":{\"message\":\"ApiKey错误(当前请求使用的ApiKey: sk-de****000)。wrong api key【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"401 UNAUTHORIZED\"}}",
+      "class": "FREE-REJECTED"
+    },
+    {
+      "probe": "auth control: no key",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/chat/completions",
+      "req": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "max_tokens": 1
+      },
+      "status": 401,
+      "ms": 472,
+      "resp": "{\"error\":{\"message\":\"ApiKey错误(当前请求使用的ApiKey: )。wrong api key【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"401 UNAUTHORIZED\"}}",
+      "class": "FREE-REJECTED"
+    },
+    {
+      "probe": "empty body",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/chat/completions",
+      "req": {},
+      "status": 500,
+      "ms": 480,
+      "resp": "{\"error\":{\"message\":\"系统繁忙，请稍后再试。\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"500 INTERNAL_SERVER_ERROR\"}}",
+      "class": "THROTTLE/OTHER"
+    },
+    {
+      "probe": "cap oracle: gpt-4o-mini",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/chat/completions",
+      "req": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "max_tokens": 99999999
+      },
+      "status": 503,
+      "ms": 1786,
+      "resp": "{\"error\":{\"message\":\"模型无返回结果，可能是内容违规、输入过长、输入格式有误或负载较高，请检查后再试。No response, please try again.【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"503 SERVICE_UNAVAILABLE\"}}",
+      "class": "THROTTLE/OTHER"
+    },
+    {
+      "probe": "cap oracle: gpt-4.1-mini",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/chat/completions",
+      "req": {
+        "model": "gpt-4.1-mini",
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "max_tokens": 99999999
+      },
+      "status": 503,
+      "ms": 42436,
+      "resp": "{\"error\":{\"message\":\"模型无返回结果，可能是内容违规、输入过长、输入格式有误或负载较高，请检查后再试。No response, please try again.【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"503 SERVICE_UNAVAILABLE\"}}",
+      "class": "THROTTLE/OTHER"
+    },
+    {
+      "probe": "cap oracle: gpt-5-mini",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/chat/completions",
+      "req": {
+        "model": "gpt-5-mini",
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "max_tokens": 99999999
+      },
+      "status": 503,
+      "ms": 3348,
+      "resp": "{\"error\":{\"message\":\"模型无返回结果，可能是内容违规、输入过长、输入格式有误或负载较高，请检查后再试。No response, please try again.【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"503 SERVICE_UNAVAILABLE\"}}",
+      "class": "THROTTLE/OTHER"
+    },
+    {
+      "probe": "cap oracle: deepseek-chat",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/chat/completions",
+      "req": {
+        "model": "deepseek-chat",
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "max_tokens": 99999999
+      },
+      "status": 200,
+      "ms": 21940,
+      "resp": "{\"id\":\"01a27385d71577ec984fe6648575d085\",\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"Hi! How can有 what can I help you with?\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1797234482,\"model\":\"deepseek-v4-flash-0731\",\"object\":\"chat.completion\",\"usage\":{\"prompt_tokens\":56,\"completion_tokens\":14,\"total_tokens\":70,\"completion_tokens_details\":{\"reasoning_tokens\":1}},\"service_tier\":\"priority\"}",
+      "class": "BILLED-ACCEPTED"
+    },
+    {
+      "probe": "cap oracle: gpt-3.5-turbo",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/chat/completions",
+      "req": {
+        "model": "gpt-3.5-turbo",
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "max_tokens": 99999999
+      },
+      "status": 503,
+      "ms": 1011,
+      "resp": "{\"error\":{\"message\":\"模型无返回结果，可能是内容违规、输入过长、输入格式有误或负载较高，请检查后再试。No response, please try again.【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"503 SERVICE_UNAVAILABLE\"}}",
+      "class": "THROTTLE/OTHER"
+    },
+    {
+      "probe": "responses route exists?",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/responses",
+      "req": {
+        "model": "gpt-4o-mini",
+        "max_output_tokens": 16
+      },
+      "status": 503,
+      "ms": 951,
+      "resp": "{\"error\":{\"message\":\"模型无返回结果，可能是内容违规、输入过长、输入格式有误或负载较高，请检查后再试。No response, please try again.【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"503 SERVICE_UNAVAILABLE\"}}",
+      "class": "THROTTLE/OTHER"
+    },
+    {
+      "probe": "anthropic route exists?",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/messages",
+      "req": {
+        "model": "gpt-4o-mini",
+        "max_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ]
+      },
+      "status": 404,
+      "ms": 442,
+      "resp": "{\"error\":{\"message\":\"该接口接口暂不支持该模型调用。The interface does not currently support this model.【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"404 NOT_FOUND\"}}",
+      "class": "FREE-REJECTED"
+    },
+    {
+      "probe": "legacy completions route exists?",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/completions",
+      "req": {
+        "model": "gpt-3.5-turbo-instruct",
+        "prompt": "hi",
+        "max_tokens": 1
+      },
+      "status": 404,
+      "ms": 439,
+      "resp": "{\"error\":{\"code\":\"404 NOT_FOUND\",\"message\":\"接口不存在，可能是URL路径配置有误，请修改后重试。参考文档 https://docs.chatanywhere.tech/\",\"param\":null,\"type\":\"chatanywhere_error\"}}",
+      "class": "FREE-REJECTED"
+    },
+    {
+      "probe": "entitlement: gpt-6.3-astra",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/chat/completions",
+      "req": {
+        "model": "gpt-6.3-astra",
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "max_tokens": 99999999
+      },
+      "status": 200,
+      "ms": 3035,
+      "resp": "{\"id\":\"resp_09bf89e8f2aa71a6016b1f9f398b3087d0af992a847c57025b\",\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"Hi! \\uD83D\\uDC4B How can I help you today?\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1797234491,\"model\":\"gpt-6.3-astra\",\"object\":\"chat.completion\",\"usage\":{\"prompt_tokens\":3,\"completion_tokens\":11,\"total_tokens\":14},\"service_tier\":\"auto\"}",
+      "class": "BILLED-ACCEPTED"
+    },
+    {
+      "probe": "entitlement: claude-sonnet-5-5",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/chat/completions",
+      "req": {
+        "model": "claude-sonnet-5-5",
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "max_tokens": 99999999
+      },
+      "status": 403,
+      "ms": 486,
+      "resp": "{\"error\":{\"message\":\"免费API仅可使用免费模型目录中的模型，请通过 /models 接口查看当前可用模型。如有更多需求，请访问 https://chatanywhere.tech/ 购买付费API。Free API keys may only use models in the free model catalog. Use the /models endpoint to view currently available models, or visit https://chatanywhere.tech/ to purchase a premium key.(当前请求使用的ApiKey: sk-tq****yfe)【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"403 FORBIDDEN\"}}",
+      "class": "FREE-REJECTED"
+    },
+    {
+      "probe": "entitlement: gemini-4-argon",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/chat/completions",
+      "req": {
+        "model": "gemini-4-argon",
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "max_tokens": 99999999
+      },
+      "status": 403,
+      "ms": 469,
+      "resp": "{\"error\":{\"message\":\"免费API仅可使用免费模型目录中的模型，请通过 /models 接口查看当前可用模型。如有更多需求，请访问 https://chatanywhere.tech/ 购买付费API。Free API keys may only use models in the free model catalog. Use the /models endpoint to view currently available models, or visit https://chatanywhere.tech/ to purchase a premium key.(当前请求使用的ApiKey: sk-tq****yfe)【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"403 FORBIDDEN\"}}",
+      "class": "FREE-REJECTED"
+    },
+    {
+      "probe": "entitlement: qwen4-max",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/chat/completions",
+      "req": {
+        "model": "qwen4-max",
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "max_tokens": 99999999
+      },
+      "status": 403,
+      "ms": 475,
+      "resp": "{\"error\":{\"message\":\"免费API仅可使用免费模型目录中的模型，请通过 /models 接口查看当前可用模型。如有更多需求，请访问 https://chatanywhere.tech/ 购买付费API。Free API keys may only use models in the free model catalog. Use the /models endpoint to view currently available models, or visit https://chatanywhere.tech/ to purchase a premium key.(当前请求使用的ApiKey: sk-tq****yfe)【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"403 FORBIDDEN\"}}",
+      "class": "FREE-REJECTED"
+    },
+    {
+      "probe": "entitlement: glm-5.4",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/chat/completions",
+      "req": {
+        "model": "glm-5.4",
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "max_tokens": 99999999
+      },
+      "status": 403,
+      "ms": 438,
+      "resp": "{\"error\":{\"message\":\"免费API仅可使用免费模型目录中的模型，请通过 /models 接口查看当前可用模型。如有更多需求，请访问 https://chatanywhere.tech/ 购买付费API。Free API keys may only use models in the free model catalog. Use the /models endpoint to view currently available models, or visit https://chatanywhere.tech/ to purchase a premium key.(当前请求使用的ApiKey: sk-tq****yfe)【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"403 FORBIDDEN\"}}",
+      "class": "FREE-REJECTED"
+    },
+    {
+      "probe": "entitlement: kimi-k3",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/chat/completions",
+      "req": {
+        "model": "kimi-k3",
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "max_tokens": 99999999
+      },
+      "status": 403,
+      "ms": 452,
+      "resp": "{\"error\":{\"message\":\"免费API仅可使用免费模型目录中的模型，请通过 /models 接口查看当前可用模型。如有更多需求，请访问 https://chatanywhere.tech/ 购买付费API。Free API keys may only use models in the free model catalog. Use the /models endpoint to view currently available models, or visit https://chatanywhere.tech/ to purchase a premium key.(当前请求使用的ApiKey: sk-tq****yfe)【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"403 FORBIDDEN\"}}",
+      "class": "FREE-REJECTED"
+    },
+    {
+      "probe": "entitlement: minimax-m4",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/chat/completions",
+      "req": {
+        "model": "minimax-m4",
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "max_tokens": 99999999
+      },
+      "status": 403,
+      "ms": 448,
+      "resp": "{\"error\":{\"message\":\"免费API仅可使用免费模型目录中的模型，请通过 /models 接口查看当前可用模型。如有更多需求，请访问 https://chatanywhere.tech/ 购买付费API。Free API keys may only use models in the free model catalog. Use the /models endpoint to view currently available models, or visit https://chatanywhere.tech/ to purchase a premium key.(当前请求使用的ApiKey: sk-tq****yfe)【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"403 FORBIDDEN\"}}",
+      "class": "FREE-REJECTED"
+    },
+    {
+      "probe": "entitlement: qwen3.8-max",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/chat/completions",
+      "req": {
+        "model": "qwen3.8-max",
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "max_tokens": 99999999
+      },
+      "status": 403,
+      "ms": 438,
+      "resp": "{\"error\":{\"message\":\"免费API仅可使用免费模型目录中的模型，请通过 /models 接口查看当前可用模型。如有更多需求，请访问 https://chatanywhere.tech/ 购买付费API。Free API keys may only use models in the free model catalog. Use the /models endpoint to view currently available models, or visit https://chatanywhere.tech/ to purchase a premium key.(当前请求使用的ApiKey: sk-tq****yfe)【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"403 FORBIDDEN\"}}",
+      "class": "FREE-REJECTED"
+    },
+    {
+      "probe": "entitlement: text-embedding-3-small",
+      "method": "POST",
+      "url": "https://api.chatanywhere.org/v1/chat/completions",
+      "req": {
+        "model": "text-embedding-3-small",
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "max_tokens": 99999999
+      },
+      "status": 404,
+      "ms": 439,
+      "resp": "{\"error\":{\"message\":\"该接口接口暂不支持该模型调用。The interface does not currently support this model.【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"404 NOT_FOUND\"}}",
+      "class": "FREE-REJECTED"
+    },
+    {
+      "probe": "listing .org",
+      "method": "GET",
+      "url": "https://api.chatanywhere.org/v1/models",
+      "req": null,
+      "status": 200,
+      "ms": 512,
+      "resp": "{\"object\":\"list\",\"data\":[{\"id\":\"gpt-5\",\"object\":\"model\",\"created\":0,\"owned_by\":\"ca\"},{\"id\":\"gpt-5.4-mini\",\"object\":\"model\",\"created\":0,\"owned_by\":\"ca\"},{\"id\":\"gpt-4.1-mini\",\"object\":\"model\",\"created\":0,\"owned_by\":\"ca\"},{\"id\":\"gpt-4o-mini\",\"object\":\"model\",\"created\":0,\"owned_by\":\"ca\"},{\"id\":\"text-embedding-3-small\",\"object\":\"model\",\"created\":0,\"owned_by\":\"openai\"},{\"id\":\"gpt-5.2\",\"object\":\"model\",\"created\":0,\"owned_by\":\"ca\"},{\"id\":\"gpt-5-mini\",\"object\":\"model\",\"created\":0,\"owned_by\":\"ca\"},{\"id\":\"deepseek-v3.2\",\"object\":\"model\",\"created\":0,\"owned_by\":\"ca\"},{\"id\":\"gpt-3.5-turbo\",\"object\":\"model\",\"created\":0,\"owned_by\":\"ca\"},{\"id\":\"text-embedding-ada-002\",\"object\":\"model\",\"created\":0,\"owned_by\":\"openai\"},{\"id\":\"gpt-4.1\",\"object\":\"model\",\"created\":0,\"owned_by\":\"ca\"},{\"id\":\"text-embedding-3-large\",\"object\":\"model\",\"created\":0,\"owned_by\":\"openai\"},{\"id\":\"gpt-5.4\",\"object\":\"model\",\"created\":0,\"owned_by\":\"ca\"},{\"id\":\"gpt-4o\",\"object\":\"model\",\"created\":0,\"owned_by\":\"ca\"},{\"id\":\"gpt-5.4-nano\",\"object\":\"model\",\"created\":0,\"owned_by\":\"ca\"},{\"id\":\"deepseek-v4-pro\",\"object\":\"model\",\"created\":0,\"owned_by\":\"ca\"},{\"id\":\"deepseek-chat\",\"object\":\"model\",\"created\":0,\"owned_by\":\"ca\"},{\"id\":\"gpt-5.5\",\"object\":\"model\",\"created\":0,\"owned_by\":\"ca\"},{\"id\":\"gpt-5-nano\",\"object\":\"model\",\"created\":0,\"owned_by\":\"ca\"},{\"id\":\"gpt-5.1\",\"object\":\"model\",\"created\":0,\"owned_by\":\"ca\"},{\"id\":\"gpt-5.6-sol\",\"object\":\"model\",\"created\":0,\"owned_by\":\"ca\"},{\"id\":\"gpt-5.6-luna\",\"object\":\"model\",\"created\":0,\"owned_by\":\"ca",
+      "class": "BILLED-ACCEPTED"
+    },
+    {
+      "probe": "listing .tech",
+      "method": "GET",
+      "url": "https://api.chatanywhere.tech/v1/models",
+      "req": null,
+      "status": 401,
+      "ms": 751,
+      "resp": "{\"error\":{\"message\":\"请求客户端IP已被封禁，请勿使用代理或公用服务器访问本服务。(当前请求使用的ApiKey: sk-tq****yfe)【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"401 UNAUTHORIZED\"}}",
+      "class": "FREE-REJECTED"
+    }
+  ]
+}

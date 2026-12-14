@@ -1,0 +1,51 @@
+{
+  "name": "@rarogcmex/pi-chatanywhere-ai",
+  "version": "0.1.0",
+  "description": "ChatAnywhere provider for pi — 83-id curated catalog of the GPT/DeepSeek/Claude/Gemini relay (CNY→USD pricing, tier bands), /login with a zero-inference key probe, live per-key catalogue discovery, free-tier picker gating, and actionable error rewrites.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RarogCmex/pi-chatanywhere-ai.git"
+  },
+  "bugs": {
+    "url": "https://github.com/RarogCmex/pi-chatanywhere-ai/issues"
+  },
+  "homepage": "https://github.com/RarogCmex/pi-chatanywhere-ai#readme",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pi-coding-agent",
+    "chatanywhere",
+    "openai-compat",
+    "relay",
+    "deepseek",
+    "gpt"
+  ],
+  "scripts": {
+    "test": "node --test --import ./test/no-network.ts 'test/*.test.ts'",
+    "typecheck": "tsc -p tsconfig.json",
+    "check": "npm run typecheck && npm test",
+    "catalog": "node scripts/gen-catalog.mjs",
+    "live": "node live/check.ts"
+  },
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

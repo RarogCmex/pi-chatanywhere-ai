@@ -1,1 +1,10 @@
+# Never committed: the live key lives here (see README § Secrets).
 secret.env
+
+# Dev-only symlinks into the global pi install — machine-specific paths, created
+# by scripts/link-pi.mjs (ln -sfn on POSIX, junctions on Windows).
+node_modules/
+
+# Local run artefacts
+*.tmp
+.DS_Store

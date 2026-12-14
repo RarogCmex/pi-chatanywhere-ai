@@ -1,0 +1,295 @@
+{
+  "date": "2026-12-14T07:49:31.216908+00:00",
+  "note": "Accepted rows are BILLED and itemised with the cap that was asked for.",
+  "rows": [
+    {
+      "probe": "max_tokens=2 enforced?",
+      "path": "/chat/completions",
+      "status": 200,
+      "ms": 1073,
+      "class": "BILLED",
+      "req_cap": 2,
+      "usage": {
+        "prompt_tokens": 29,
+        "completion_tokens": 2,
+        "total_tokens": 31,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        }
+      },
+      "echo_model": "gpt-4o-mini-2024-07-18",
+      "finish": "length",
+      "content": "1 ",
+      "tool_calls": null,
+      "resp_head": "{\"id\":\"chatcmpl-Euv5lVZ0JlwPMPvTpDec4mLywHePK\",\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"1 \",\"refusal\":null,\"annotations\":[]},\"finish_reason\":\"length\",\"content_filter_results\":{\"hate\":{\"filtered\":false,\"severity\":\"safe\"},\"protected_material_code\":{\"detected\":false,\"filtered\":false},\"protected_material_text\":{\"detected\":false,\"filtered\":false},\"self_harm\":{\"filtered\":false,\"severity\":\"safe\"},\"sexual\":{\"filtered\":false,\"severity\":\"safe\"},\"violence\":{\"filtered\":false,\"severity\":\"safe\"}},"
+    },
+    {
+      "probe": "max_completion_tokens=2 enforced?",
+      "path": "/chat/completions",
+      "status": 200,
+      "ms": 1182,
+      "class": "BILLED",
+      "req_cap": null,
+      "usage": {
+        "prompt_tokens": 29,
+        "completion_tokens": 2,
+        "total_tokens": 31,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        }
+      },
+      "echo_model": "gpt-4o-mini-2024-07-18",
+      "finish": "length",
+      "content": "Counted",
+      "tool_calls": null,
+      "resp_head": "{\"id\":\"chatcmpl-Euv5n2c6UWljXPxmgudHBOkOzQVx9\",\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"Counted\",\"refusal\":null,\"annotations\":[]},\"finish_reason\":\"length\",\"content_filter_results\":{\"hate\":{\"filtered\":false,\"severity\":\"safe\"},\"protected_material_code\":{\"detected\":false,\"filtered\":false},\"protected_material_text\":{\"detected\":false,\"filtered\":false},\"self_harm\":{\"filtered\":false,\"severity\":\"safe\"},\"sexual\":{\"filtered\":false,\"severity\":\"safe\"},\"violence\":{\"filtered\":false,\"severity\":\"saf"
+    },
+    {
+      "probe": "stream include_usage?",
+      "path": "/chat/completions",
+      "status": 200,
+      "ms": 1295,
+      "class": "BILLED",
+      "req_cap": 4,
+      "usage": {},
+      "echo_model": null,
+      "finish": null,
+      "content": null,
+      "tool_calls": null,
+      "resp_head": "data: {\"id\":\"\",\"choices\":[],\"created\":0,\"model\":\"\",\"object\":\"\",\"prompt_filter_results\":[{\"prompt_index\":0,\"content_filter_results\":{\"hate\":{\"filtered\":false,\"severity\":\"safe\"},\"jailbreak\":{\"detected\":false,\"filtered\":false},\"self_harm\":{\"filtered\":false,\"severity\":\"safe\"},\"sexual\":{\"filtered\":false,\"severity\":\"safe\"},\"violence\":{\"filtered\":false,\"severity\":\"safe\"}}}]}\n\ndata: {\"id\":\"chatcmpl-Euv5py5kC0EIAdsEt4TQhaL74iQlv\",\"choices\":[{\"delta\":{\"role\":\"assistant\",\"content\":\"\",\"refusal\":null},\"finis"
+    },
+    {
+      "probe": "store+developer accepted?",
+      "path": "/chat/completions",
+      "status": 200,
+      "ms": 1102,
+      "class": "BILLED",
+      "req_cap": 4,
+      "usage": {
+        "prompt_tokens": 36,
+        "completion_tokens": 4,
+        "total_tokens": 40,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        }
+      },
+      "echo_model": "gpt-4o-mini-2024-07-18",
+      "finish": "length",
+      "content": "1 2 ",
+      "tool_calls": null,
+      "resp_head": "{\"id\":\"chatcmpl-Euv5srTfqqMYZBlubraTLSBgxWXhh\",\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"1 2 \",\"refusal\":null,\"annotations\":[]},\"finish_reason\":\"length\",\"content_filter_results\":{\"hate\":{\"filtered\":false,\"severity\":\"safe\"},\"protected_material_code\":{\"detected\":false,\"filtered\":false},\"protected_material_text\":{\"detected\":false,\"filtered\":false},\"self_harm\":{\"filtered\":false,\"severity\":\"safe\"},\"sexual\":{\"filtered\":false,\"severity\":\"safe\"},\"violence\":{\"filtered\":false,\"severity\":\"safe\"}"
+    },
+    {
+      "probe": "gpt-5-mini reasoning_effort=low",
+      "path": "/chat/completions",
+      "status": 200,
+      "ms": 1521,
+      "class": "BILLED",
+      "req_cap": 64,
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 55,
+        "total_tokens": 83,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        }
+      },
+      "echo_model": "gpt-5-mini-2025-08-07",
+      "finish": "stop",
+      "content": "You counted: 1 2 3 4 5 6 7 8 9 10\n\nWould you like me to continue counting, repeat in a different pattern, or do something else with these numbers?",
+      "tool_calls": null,
+      "resp_head": "{\"id\":\"chatcmpl-Euv5uzlD6pk3XTbHvZdpkF7GUOAxC\",\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"You counted: 1 2 3 4 5 6 7 8 9 10\\n\\nWould you like me to continue counting, repeat in a different pattern, or do something else with these numbers?\",\"refusal\":null,\"annotations\":[]},\"finish_reason\":\"stop\",\"content_filter_results\":{\"hate\":{\"filtered\":false,\"severity\":\"safe\"},\"protected_material_code\":{\"detected\":false,\"filtered\":false},\"protected_material_text\":{\"detected\":false,\"filtered\":false},"
+    },
+    {
+      "probe": "gpt-5-mini no effort field",
+      "path": "/chat/completions",
+      "status": 200,
+      "ms": 1399,
+      "class": "BILLED",
+      "req_cap": 64,
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 10,
+        "total_tokens": 38,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        }
+      },
+      "echo_model": "gpt-5-mini-2025-08-07",
+      "finish": "stop",
+      "content": "1",
+      "tool_calls": null,
+      "resp_head": "{\"id\":\"chatcmpl-Euv5wc8ggMskgsEWsznrGjCCobcwk\",\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"1\",\"refusal\":null,\"annotations\":[]},\"finish_reason\":\"stop\",\"content_filter_results\":{\"hate\":{\"filtered\":false,\"severity\":\"safe\"},\"protected_material_code\":{\"detected\":false,\"filtered\":false},\"protected_material_text\":{\"detected\":false,\"filtered\":false},\"self_harm\":{\"filtered\":false,\"severity\":\"safe\"},\"sexual\":{\"filtered\":false,\"severity\":\"safe\"},\"violence\":{\"filtered\":false,\"severity\":\"safe\"}},\"in"
+    },
+    {
+      "probe": "gpt-4o-mini reasoning_effort=low (non-reasoner)",
+      "path": "/chat/completions",
+      "status": 503,
+      "ms": 1919,
+      "class": "BILLED",
+      "req_cap": 64,
+      "usage": {},
+      "echo_model": null,
+      "finish": null,
+      "content": null,
+      "tool_calls": null,
+      "resp_head": "{\"error\":{\"message\":\"模型无返回结果，可能是内容违规、输入过长、输入格式有误或负载较高，请检查后再试。No response, please try again.【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"503 SERVICE_UNAVAILABLE\"}}"
+    },
+    {
+      "probe": "tool round-trip (gpt-4o-mini)",
+      "path": "/chat/completions",
+      "status": 200,
+      "ms": 1361,
+      "class": "BILLED",
+      "req_cap": 64,
+      "usage": {
+        "prompt_tokens": 53,
+        "completion_tokens": 14,
+        "total_tokens": 67,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        }
+      },
+      "echo_model": "gpt-4o-mini-2024-07-18",
+      "finish": "tool_calls",
+      "content": null,
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Paris\"}",
+            "name": "get_weather"
+          },
+          "id": "call_euJRtWJmY9436EVrnitvOGfJ",
+          "type": "function"
+        }
+      ],
+      "resp_head": "{\"id\":\"chatcmpl-Euv62OSNZ9OwFKqvOVh0AtVFuFvh6\",\"choices\":[{\"message\":{\"role\":\"assistant\",\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"city\\\":\\\"Paris\\\"}\",\"name\":\"get_weather\"},\"id\":\"call_euJRtWJmY9436EVrnitvOGfJ\",\"type\":\"function\"}],\"refusal\":null,\"annotations\":[]},\"finish_reason\":\"tool_calls\",\"content_filter_results\":{\"hate\":{\"filtered\":false,\"severity\":\"safe\"},\"protected_material_code\":{\"detected\":false,\"filtered\":false},\"protected_material_text\":{\"detected\":false,\"filtered\":false},\"self_harm\":{\""
+    },
+    {
+      "probe": "responses liveness (gpt-4o-mini)",
+      "path": "/responses",
+      "status": 200,
+      "ms": 1145,
+      "class": "BILLED",
+      "req_cap": 16,
+      "usage": {
+        "total_tokens": 12,
+        "input_tokens": 9,
+        "output_tokens": 3,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "echo_model": "gpt-4o-mini",
+      "finish": null,
+      "content": null,
+      "tool_calls": null,
+      "resp_head": "{\"id\":\"resp_0cbde59d68a49129006b1f9f7c4aa087d1b271e4e868ea7885\",\"model\":\"gpt-4o-mini\",\"output\":[{\"id\":\"msg_0cbde59d68a49129006b1f9f7caf2887d1a594af6fa5cff7d0\",\"type\":\"message\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"annotations\":[],\"logprobs\":[],\"text\":\"Ok!\"}],\"role\":\"assistant\"}],\"usage\":{\"total_tokens\":12,\"input_tokens\":9,\"output_tokens\":3,\"input_tokens_details\":{\"cache_write_tokens\":0,\"cached_tokens\":0},\"output_tokens_details\":{\"reasoning_tokens\":0}},\"top_logprobs\":0,\"instructi"
+    },
+    {
+      "probe": "responses liveness (gpt-5-mini)",
+      "path": "/responses",
+      "status": 200,
+      "ms": 1286,
+      "class": "BILLED",
+      "req_cap": 16,
+      "usage": {
+        "total_tokens": 12,
+        "input_tokens": 8,
+        "output_tokens": 4,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "echo_model": "gpt-5-mini",
+      "finish": null,
+      "content": null,
+      "tool_calls": null,
+      "resp_head": "{\"id\":\"resp_0ee9a302500e9d48006b1f9f7e80f487d1a032192e04f03260\",\"model\":\"gpt-5-mini\",\"output\":[{\"id\":\"rs_0ee9a302500e9d48006b1f9f7edb9487d18ce480fd12404131\",\"type\":\"reasoning\",\"content\":[],\"encrypted_content\":\"gAAAAABrH59_s2S-0zD1WbFCbfVcYe6_j8MQo-714DqToGk_bQESeKA22Vs8Cbw4bW6wXZHK_K_1U60s5Zau3pIOdZOJNRybkkDvnuayKxIyOpojdB4nZyyU92fB0NZGZOi5DBY5uu4SwV_C2LK6n_6NTVtuy6bsu741aunmuOXkbpHn7HPs7toIXTKn_PZJxSdJxYmUbWdmtvNLHZEmAyil7HKDxxqL9XRXhMcK9OJvHsDsvOefsRXKuT603NwKtg25AyKfyL_V4-Rmaqi2BjzwBaFo35Usqs"
+    },
+    {
+      "probe": "gpt-6.3-astra echo",
+      "path": "/chat/completions",
+      "status": 200,
+      "ms": 3167,
+      "class": "BILLED",
+      "req_cap": 4,
+      "usage": {
+        "prompt_tokens": 12,
+        "completion_tokens": 19,
+        "total_tokens": 31
+      },
+      "echo_model": "gpt-6.3-astra",
+      "finish": "stop",
+      "content": "1 2 3 4 5 6 7 8 9 10",
+      "tool_calls": null,
+      "resp_head": "{\"id\":\"resp_084a3ec4d9a3f2c8016b1f9f813c6087d0843386eb86ba9e25\",\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"1 2 3 4 5 6 7 8 9 10\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1797234563,\"model\":\"gpt-6.3-astra\",\"object\":\"chat.completion\",\"usage\":{\"prompt_tokens\":12,\"completion_tokens\":19,\"total_tokens\":31},\"service_tier\":\"auto\"}"
+    },
+    {
+      "probe": "deepseek-chat echo",
+      "path": "/chat/completions",
+      "status": 200,
+      "ms": 6738,
+      "class": "BILLED",
+      "req_cap": 4,
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 4,
+        "total_tokens": 37,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 4
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "echo_model": "deepseek-v4-flash-0731",
+      "finish": "length",
+      "content": "",
+      "tool_calls": null,
+      "resp_head": "{\"id\":\"744cd769b109a43c4d267665f511cf57\",\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"We need answer to\"},\"finish_reason\":\"length\",\"index\":0}],\"created\":1797234566,\"model\":\"deepseek-v4-flash-0731\",\"object\":\"chat.completion\",\"usage\":{\"prompt_tokens\":33,\"completion_tokens\":4,\"total_tokens\":37,\"completion_tokens_details\":{\"audio_tokens\":0,\"reasoning_tokens\":4},\"prompt_tokens_details\":{\"audio_tokens\":0,\"cached_tokens\":0},\"cache_creation_input_tokens\":0,\"cache_read_inpu"
+    }
+  ]
+}
