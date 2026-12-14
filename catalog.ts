@@ -78,6 +78,10 @@ export interface CatalogEntry {
   priceNote?: string;
   /** Present when the gateway answered as a different model than the id sent. */
   answeredAs?: string;
+  /** False when a `max_tokens` cap was measured to be accepted and ignored. */
+  capHonored: boolean;
+  /** A dated measurement that belongs next to the price. */
+  measuredNote?: string;
   /** True when a free key's `GET /v1/models` listing contained this id. */
   freeCatalog: boolean;
 }
@@ -109,6 +113,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 50/250 per 1K × 1000.
     cny: { input: 50, output: 250, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -121,6 +126,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 50/250 per 1K × 1000.
     cny: { input: 50, output: 250, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -133,6 +139,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 40/200 per 1K × 1000.
     cny: { input: 40, output: 200, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -145,6 +152,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 5/25 per 1K × 1000.
     cny: { input: 5, output: 25, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -161,6 +169,7 @@ export const CATALOG: readonly CatalogEntry[] = [
       { inputTokensAbove: 100000, input: 2.5, output: 12.5 },
     ],
     priceNote: "tiered input pricing; the highest matching band applies to the whole request",
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -173,6 +182,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 25/125 per 1K × 1000.
     cny: { input: 25, output: 125, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -185,6 +195,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 25/125 per 1K × 1000.
     cny: { input: 25, output: 125, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -197,6 +208,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 25/125 per 1K × 1000.
     cny: { input: 25, output: 125, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -209,6 +221,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 25/125 per 1K × 1000.
     cny: { input: 25, output: 125, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -221,6 +234,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 25/125 per 1K × 1000.
     cny: { input: 25, output: 125, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -233,6 +247,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 20/100 per 1K × 1000.
     cny: { input: 20, output: 100, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -245,6 +260,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 15/75 per 1K × 1000.
     cny: { input: 15, output: 75, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -257,6 +273,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 15/75 per 1K × 1000.
     cny: { input: 15, output: 75, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -269,6 +286,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 10/50 per 1K × 1000.
     cny: { input: 10, output: 50, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -281,6 +299,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 10/50 per 1K × 1000.
     cny: { input: 10, output: 50, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -295,6 +314,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     cny: { input: 1.2, output: 1.8, cacheRead: 0, cacheWrite: 0 },
     // measured 2026-12-14: the echoed `model` was deepseek-v4-flash-0731.
     answeredAs: "deepseek-v4-flash-0731",
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -307,6 +327,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 2.4/9.6 per 1K × 1000.
     cny: { input: 2.4, output: 9.6, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -319,6 +340,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 2.4/9.6 per 1K × 1000.
     cny: { input: 2.4, output: 9.6, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -331,6 +353,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 1.2/1.8 per 1K × 1000.
     cny: { input: 1.2, output: 1.8, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -345,6 +368,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     cny: { input: 4.5, output: 13.5, cacheRead: 0, cacheWrite: 0 },
     // measured 2026-12-14: the echoed `model` was vanchin/deepseek-v4-pro-0813.
     answeredAs: "vanchin/deepseek-v4-pro-0813",
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -357,6 +381,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 0.8/3.2 per 1K × 1000.
     cny: { input: 0.8, output: 3.2, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -369,6 +394,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 0.8/3.2 per 1K × 1000.
     cny: { input: 0.8, output: 3.2, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -381,6 +407,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 1.2/10 per 1K × 1000.
     cny: { input: 1.2, output: 10, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -393,6 +420,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 0.4/1.6 per 1K × 1000.
     cny: { input: 0.4, output: 1.6, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -405,6 +433,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 2/12 per 1K × 1000.
     cny: { input: 2, output: 12, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -417,6 +446,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 8/48 per 1K × 1000.
     cny: { input: 8, output: 48, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -429,6 +459,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 1/6 per 1K × 1000.
     cny: { input: 1, output: 6, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -441,6 +472,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 8/48 per 1K × 1000.
     cny: { input: 8, output: 48, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -453,6 +485,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 7.5/45 per 1K × 1000.
     cny: { input: 7.5, output: 45, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -465,6 +498,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 1.2/10 per 1K × 1000.
     cny: { input: 1.2, output: 10, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -477,6 +511,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 6/30 per 1K × 1000.
     cny: { input: 6, output: 30, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -489,6 +524,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 3/15 per 1K × 1000.
     cny: { input: 3, output: 15, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -501,6 +537,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 3/15 per 1K × 1000.
     cny: { input: 3, output: 15, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -513,6 +550,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 6.4/22.4 per 1K × 1000.
     cny: { input: 6.4, output: 22.4, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -525,6 +563,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 3.6/14.4 per 1K × 1000.
     cny: { input: 3.6, output: 14.4, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -537,6 +576,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 6.4/22.4 per 1K × 1000.
     cny: { input: 6.4, output: 22.4, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -549,6 +589,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 6.4/22.4 per 1K × 1000.
     cny: { input: 6.4, output: 22.4, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -561,6 +602,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 0.7200000000000001/2.52 per 1K × 1000.
     cny: { input: 0.7200000000000001, output: 2.52, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -573,6 +615,9 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 14/56 per 1K × 1000.
     cny: { input: 14, output: 56, cacheRead: 0, cacheWrite: 0 },
+    // measured 2026-12-14: the echoed `model` was gpt-4.1-2025-04-14.
+    answeredAs: "gpt-4.1-2025-04-14",
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -585,6 +630,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 14/56 per 1K × 1000.
     cny: { input: 14, output: 56, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -597,6 +643,9 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 2.8/11.2 per 1K × 1000.
     cny: { input: 2.8, output: 11.2, cacheRead: 0, cacheWrite: 0 },
+    // measured 2026-12-14: the echoed `model` was gpt-4.1-mini-2025-04-14.
+    answeredAs: "gpt-4.1-mini-2025-04-14",
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -609,6 +658,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 2.8/11.2 per 1K × 1000.
     cny: { input: 2.8, output: 11.2, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -621,6 +671,9 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 17.5/70 per 1K × 1000.
     cny: { input: 17.5, output: 70, cacheRead: 0, cacheWrite: 0 },
+    // measured 2026-12-14: the echoed `model` was gpt-4o-2024-11-20.
+    answeredAs: "gpt-4o-2024-11-20",
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -633,6 +686,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 17.5/70 per 1K × 1000.
     cny: { input: 17.5, output: 70, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -647,6 +701,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     cny: { input: 1.05, output: 4.2, cacheRead: 0, cacheWrite: 0 },
     // measured 2026-12-14: the echoed `model` was gpt-4o-mini-2024-07-18.
     answeredAs: "gpt-4o-mini-2024-07-18",
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -659,6 +714,9 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 8.75/70 per 1K × 1000.
     cny: { input: 8.75, output: 70, cacheRead: 0, cacheWrite: 0 },
+    // measured 2026-12-14: the echoed `model` was gpt-5-2025-08-07.
+    answeredAs: "gpt-5-2025-08-07",
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -673,6 +731,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     cny: { input: 1.75, output: 14, cacheRead: 0, cacheWrite: 0 },
     // measured 2026-12-14: the echoed `model` was gpt-5-mini-2025-08-07.
     answeredAs: "gpt-5-mini-2025-08-07",
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -687,6 +746,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     cny: { input: 0.35, output: 2.8, cacheRead: 0, cacheWrite: 0 },
     // measured 2026-12-14: the echoed `model` was gpt-5-nano-2025-08-07.
     answeredAs: "gpt-5-nano-2025-08-07",
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -699,6 +759,9 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 8.75/70 per 1K × 1000.
     cny: { input: 8.75, output: 70, cacheRead: 0, cacheWrite: 0 },
+    // measured 2026-12-14: the echoed `model` was gpt-5.1-2025-11-13.
+    answeredAs: "gpt-5.1-2025-11-13",
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -711,6 +774,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 8.75/70 per 1K × 1000.
     cny: { input: 8.75, output: 70, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -723,6 +787,8 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 12.25/98 per 1K × 1000.
     cny: { input: 12.25, output: 98, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
+    measuredNote: "503 on 4/4 probes 2026-12-14 (three in the sweep + one control) — channel appears down, entry kept until it is confirmed dead (C23)",
     freeCatalog: true,
   },
   {
@@ -735,6 +801,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 12.25/98 per 1K × 1000.
     cny: { input: 12.25, output: 98, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -747,6 +814,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 147/1176 per 1K × 1000.
     cny: { input: 147, output: 1176, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -759,6 +827,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 147/1176 per 1K × 1000.
     cny: { input: 147, output: 1176, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -775,6 +844,9 @@ export const CATALOG: readonly CatalogEntry[] = [
       { inputTokensAbove: 272000, input: 35, output: 157.5 },
     ],
     priceNote: "tiered input pricing; the highest matching band applies to the whole request",
+    // measured 2026-12-14: the echoed `model` was gpt-5.4-2026-03-05.
+    answeredAs: "gpt-5.4-2026-03-05",
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -787,6 +859,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 17.5/105 per 1K × 1000.
     cny: { input: 17.5, output: 105, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -799,6 +872,9 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 5.25/31.5 per 1K × 1000.
     cny: { input: 5.25, output: 31.5, cacheRead: 0, cacheWrite: 0 },
+    // measured 2026-12-14: the echoed `model` was gpt-5.4-mini-2026-03-17.
+    answeredAs: "gpt-5.4-mini-2026-03-17",
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -811,6 +887,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 5.25/31.5 per 1K × 1000.
     cny: { input: 5.25, output: 31.5, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -823,6 +900,9 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 1.4/8.75 per 1K × 1000.
     cny: { input: 1.4, output: 8.75, cacheRead: 0, cacheWrite: 0 },
+    // measured 2026-12-14: the echoed `model` was gpt-5.4-nano-2026-03-17.
+    answeredAs: "gpt-5.4-nano-2026-03-17",
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -835,6 +915,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 1.4/8.75 per 1K × 1000.
     cny: { input: 1.4, output: 8.75, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -851,6 +932,9 @@ export const CATALOG: readonly CatalogEntry[] = [
       { inputTokensAbove: 272000, input: 70, output: 315 },
     ],
     priceNote: "tiered input pricing; the highest matching band applies to the whole request",
+    // measured 2026-12-14: the echoed `model` was gpt-5.5-2026-04-24.
+    answeredAs: "gpt-5.5-2026-04-24",
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -867,6 +951,9 @@ export const CATALOG: readonly CatalogEntry[] = [
       { inputTokensAbove: 272000, input: 2.8, output: 12.6 },
     ],
     priceNote: "tiered input pricing; the highest matching band applies to the whole request",
+    // measured 2026-12-14: the echoed `model` was gpt-5.6-luna-2026-07-09.
+    answeredAs: "gpt-5.6-luna-2026-07-09",
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -883,6 +970,8 @@ export const CATALOG: readonly CatalogEntry[] = [
       { inputTokensAbove: 272000, input: 70, output: 315 },
     ],
     priceNote: "tiered input pricing; the highest matching band applies to the whole request",
+    // measured 2026-12-14: max_tokens: 4 returned more than 4 completion tokens.
+    capHonored: false,
     freeCatalog: true,
   },
   {
@@ -899,6 +988,9 @@ export const CATALOG: readonly CatalogEntry[] = [
       { inputTokensAbove: 272000, input: 28, output: 126 },
     ],
     priceNote: "tiered input pricing; the highest matching band applies to the whole request",
+    // measured 2026-12-14: the echoed `model` was gpt-5.6-terra-2026-07-09.
+    answeredAs: "gpt-5.6-terra-2026-07-09",
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -915,6 +1007,8 @@ export const CATALOG: readonly CatalogEntry[] = [
       { inputTokensAbove: 272000, input: 140, output: 525 },
     ],
     priceNote: "tiered input pricing; the highest matching band applies to the whole request",
+    // measured 2026-12-14: max_tokens: 4 returned more than 4 completion tokens.
+    capHonored: false,
     freeCatalog: true,
   },
   {
@@ -931,6 +1025,9 @@ export const CATALOG: readonly CatalogEntry[] = [
       { inputTokensAbove: 272000, input: 1.4, output: 5.25 },
     ],
     priceNote: "tiered input pricing; the highest matching band applies to the whole request",
+    // measured 2026-12-14: the echoed `model` was gpt-6-luna-2026-09-22.
+    answeredAs: "gpt-6-luna-2026-09-22",
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -947,6 +1044,8 @@ export const CATALOG: readonly CatalogEntry[] = [
       { inputTokensAbove: 272000, input: 28, output: 105 },
     ],
     priceNote: "tiered input pricing; the highest matching band applies to the whole request",
+    // measured 2026-12-14: max_tokens: 4 returned more than 4 completion tokens.
+    capHonored: false,
     freeCatalog: true,
   },
   {
@@ -963,6 +1062,8 @@ export const CATALOG: readonly CatalogEntry[] = [
       { inputTokensAbove: 272000, input: 28, output: 105 },
     ],
     priceNote: "tiered input pricing; the highest matching band applies to the whole request",
+    // measured 2026-12-14: max_tokens: 4 returned more than 4 completion tokens.
+    capHonored: false,
     freeCatalog: true,
   },
   {
@@ -979,6 +1080,8 @@ export const CATALOG: readonly CatalogEntry[] = [
       { inputTokensAbove: 272000, input: 14, output: 52.5 },
     ],
     priceNote: "tiered input pricing; the highest matching band applies to the whole request",
+    capHonored: true,
+    measuredNote: "billed 4090 prompt tokens for a 1-token prompt: this backend injects a hidden ~4K-token preset prefix (3968 cached)",
     freeCatalog: true,
   },
   {
@@ -995,6 +1098,8 @@ export const CATALOG: readonly CatalogEntry[] = [
       { inputTokensAbove: 272000, input: 112, output: 420 },
     ],
     priceNote: "tiered input pricing; the highest matching band applies to the whole request",
+    // measured 2026-12-14: max_tokens: 4 returned more than 4 completion tokens.
+    capHonored: false,
     freeCatalog: true,
   },
   {
@@ -1011,6 +1116,8 @@ export const CATALOG: readonly CatalogEntry[] = [
       { inputTokensAbove: 272000, input: 28, output: 105 },
     ],
     priceNote: "tiered input pricing; the highest matching band applies to the whole request",
+    // measured 2026-12-14: max_tokens: 4 returned more than 4 completion tokens.
+    capHonored: false,
     freeCatalog: true,
   },
   {
@@ -1023,6 +1130,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 4.4/17.6 per 1K × 1000.
     cny: { input: 4.4, output: 17.6, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -1035,6 +1143,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 0.8/3.2 per 1K × 1000.
     cny: { input: 0.8, output: 3.2, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -1047,6 +1156,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 6/18 per 1K × 1000.
     cny: { input: 6, output: 18, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -1059,6 +1169,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 14/70 per 1K × 1000.
     cny: { input: 14, output: 70, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -1071,6 +1182,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 9.1/47.6 per 1K × 1000.
     cny: { input: 9.1, output: 47.6, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -1083,6 +1195,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 1.6800000000000002/6.720000000000001 per 1K × 1000.
     cny: { input: 1.6800000000000002, output: 6.720000000000001, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -1099,6 +1212,7 @@ export const CATALOG: readonly CatalogEntry[] = [
       { inputTokensAbove: 128000, input: 2.1, output: 12.6 },
     ],
     priceNote: "tiered input pricing; the highest matching band applies to the whole request",
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -1116,6 +1230,7 @@ export const CATALOG: readonly CatalogEntry[] = [
       { inputTokensAbove: 256000, input: 2.8, output: 16.8 },
     ],
     priceNote: "tiered input pricing; the highest matching band applies to the whole request",
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -1128,6 +1243,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 10.8/32.4 per 1K × 1000.
     cny: { input: 10.8, output: 32.4, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -1140,6 +1256,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     thinking: { kind: "none" },
     // CNY/1M from the 2026-12-14 price page: 8/24 per 1K × 1000.
     cny: { input: 8, output: 24, cacheRead: 0, cacheWrite: 0 },
+    capHonored: true,
     freeCatalog: false,
   },
   {
@@ -1155,6 +1272,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     priceNote: "not priced by the 2026-12-14 price page — pi shows $0.00 rather than an invented number",
     // measured 2026-12-14: the echoed `model` was gpt-4o-mini-2024-07-18.
     answeredAs: "gpt-4o-mini-2024-07-18",
+    capHonored: true,
     freeCatalog: true,
   },
   {
@@ -1168,6 +1286,8 @@ export const CATALOG: readonly CatalogEntry[] = [
     // CNY/1M from the 2026-12-14 price page: NOT PRICED (zero + note).
     cny: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
     priceNote: "not priced by the 2026-12-14 price page — pi shows $0.00 rather than an invented number",
+    // measured 2026-12-14: max_tokens: 4 returned more than 4 completion tokens.
+    capHonored: false,
     freeCatalog: true,
   },
 ];

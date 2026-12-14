@@ -331,6 +331,7 @@ export function unknownModelToModel(
     thinking: { kind: "none" },
     cny: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
     priceNote: "discovered id — no published price in this build",
+    capHonored: true,
     freeCatalog: false,
   };
   return entryToModel(entry, baseUrl, DEFAULT_CNY_PER_USD, api);

@@ -124,21 +124,47 @@ describe("catalog invariants", () => {
     for (const [id, reason] of Object.entries(EXCLUSION_REASONS)) assert.ok(reason.length > 10, `${id}: reason too thin`);
   });
 
-  test("the measured reroutes are recorded where the display name can show them", () => {
-    const rerouted = CATALOG.filter((entry) => entry.answeredAs);
-    // Only the foreign reroutes go into the display name; a dated snapshot of the
-    // same family (gpt-4o-mini-2024-07-18) is noise, not a warning (C27).
-    assert.deepEqual(rerouted.map((entry) => entry.id).sort(), [
-      "deepseek-chat",
-      "deepseek-v4-pro",
-      "gpt-3.5-turbo",
-      "gpt-4o-mini",
-      "gpt-5-mini",
-      "gpt-5-nano",
-    ]);
+  test("the sweep's measured answers are recorded, and only foreign reroutes ride the display name", () => {
+    const sweep = JSON.parse(
+      readFileSync(new URL("../research/sweep-free-2026-12-14.json", import.meta.url), "utf8"),
+    ) as { rows: { id: string; status: number; answeredAs?: string }[] };
+
+    // Every id that answered in the 2026-12-14 free-catalogue sweep and echoed a
+    // different model must be recorded here — that is the drift gate (C27).
+    for (const row of sweep.rows.filter((entry) => entry.status === 200 && entry.answeredAs && entry.answeredAs !== entry.id)) {
+      assert.equal(
+        CATALOG_BY_ID.get(row.id)?.answeredAs,
+        row.answeredAs,
+        `${row.id}: sweep answered as ${row.answeredAs}, catalog records ${CATALOG_BY_ID.get(row.id)?.answeredAs}`,
+      );
+    }
+
+    // The display name is the only place a *foreign* reroute can ride: a dated
+    // snapshot of the same family is noise, not a warning.
+    const displayed = CATALOG.filter((entry) => entry.name.includes("[→")).map((entry) => entry.id).sort();
+    assert.deepEqual(displayed, ["deepseek-chat", "gpt-3.5-turbo"]);
     assert.equal(CATALOG_BY_ID.get("deepseek-chat")?.name, "deepseek-chat [→ deepseek-v4-flash-0731]");
     assert.equal(CATALOG_BY_ID.get("gpt-3.5-turbo")?.name, "gpt-3.5-turbo [→ gpt-4o-mini-2024-07-18]");
-    assert.equal(CATALOG_BY_ID.get("gpt-4o-mini")?.name, "gpt-4o-mini", "a snapshot alias is not a reroute");
+    assert.equal(CATALOG_BY_ID.get("gpt-4.1")?.name, "gpt-4.1", "a snapshot alias is not a reroute");
+    assert.equal(CATALOG_BY_ID.get("gpt-4.1")?.answeredAs, "gpt-4.1-2025-04-14", "but it is recorded");
+  });
+
+  test("cap enforcement measured by the sweep matches the catalog flag", () => {
+    const sweep = JSON.parse(
+      readFileSync(new URL("../research/sweep-free-2026-12-14.json", import.meta.url), "utf8"),
+    ) as { cap: number; rows: { id: string; status: number; completionTokens?: number }[] };
+    const overCap = sweep.rows
+      .filter((row) => row.status === 200 && (row.completionTokens ?? 0) > sweep.cap)
+      .map((row) => row.id)
+      .sort();
+    const flagged = CATALOG.filter((entry) => !entry.capHonored).map((entry) => entry.id).sort();
+    assert.deepEqual(flagged, overCap, "capHonored disagrees with the sweep that measured it");
+    assert.ok(flagged.length > 0, "the sweep found ids whose cap is ignored — keep them flagged");
+  });
+
+  test("dated measured caveats stay next to the rows they describe", () => {
+    assert.match(CATALOG_BY_ID.get("gpt-5.2")?.measuredNote ?? "", /503 on 4\/4 probes/);
+    assert.match(CATALOG_BY_ID.get("gpt-6.1-terra")?.measuredNote ?? "", /4090 prompt tokens/);
   });
 
   test("flagship rows match the published price table", () => {
