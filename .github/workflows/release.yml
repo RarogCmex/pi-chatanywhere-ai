@@ -68,14 +68,16 @@ jobs:
       - name: Publish
         # A tag without the secret must not turn red: it still validates the tag,
         # runs the suite and inspects the tarball, which is the half that matters
-        # before the token exists. Add `NPM_TOKEN` and re-push the tag to publish.
-        if: startsWith(github.ref, 'refs/tags/') && secrets.NPM_TOKEN != ''
-        run: npm publish --access public --provenance
+        # before the token exists. The check lives inside the step, not in `if`,
+        # because a pitfall here is invisible — an expression the runner rejects
+        # turns the whole workflow into a "workflow file issue" with zero jobs.
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          if [ -z "${NODE_AUTH_TOKEN}" ]; then
+            echo "::warning::NPM_TOKEN is not configured — the tarball was validated but not published."
+            echo "Add the secret (Settings → Secrets and variables → Actions → NPM_TOKEN) and re-run this workflow, or push the tag again."
+            exit 0
+          fi
+          npm publish --access public --provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
-      - name: Publish skipped
-        if: startsWith(github.ref, 'refs/tags/') && secrets.NPM_TOKEN == ''
-        run: |
-          echo "::warning::NPM_TOKEN is not configured — the tarball was validated but not published."
-          echo "Add the secret (Settings → Secrets and variables → Actions) and re-run this workflow, or push the tag again."
