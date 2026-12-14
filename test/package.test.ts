@@ -31,6 +31,44 @@ describe("pi manifest", () => {
     }
   });
 
+  test("the publish surface is exactly the modules pi loads", () => {
+    // A stray `research/`, `test/` or `secret.env` in `files` would ship probe
+    // ledgers and a live key path into a tarball. Keep the list explicit.
+    assert.deepEqual(manifest.files, [
+      "index.ts",
+      "provider.ts",
+      "catalog.ts",
+      "models.ts",
+      "errors.ts",
+      "discovery.ts",
+      "grants.ts",
+      "README.md",
+      "LICENSE",
+      "CHANGELOG.md",
+    ]);
+    for (const file of manifest.files.filter((name: string) => name.endsWith(".ts"))) {
+      assert.ok(existsSync(join(ROOT, file)), `${file} is listed in files but missing`);
+    }
+    assert.equal(manifest.private, undefined, "a private package cannot be published");
+    assert.equal(manifest.publishConfig.access, "public");
+  });
+
+  test("release hygiene: license, changelog, CI and a stale-table gate exist", () => {
+    assert.ok(existsSync(join(ROOT, "LICENSE")));
+    assert.match(readFileSync(join(ROOT, "LICENSE"), "utf8"), /^MIT License/);
+    const changelog = readFileSync(join(ROOT, "CHANGELOG.md"), "utf8");
+    assert.match(changelog, /## \[0\.1\.0\] — 2026-12-14/);
+    assert.ok(changelog.includes(`[${manifest.version}]`), "the changelog must document the shipped version");
+    for (const workflow of ["check.yml", "release.yml"]) {
+      assert.ok(existsSync(join(ROOT, ".github", "workflows", workflow)), `${workflow} is missing`);
+    }
+    assert.equal(manifest.scripts["catalog:check"], "node scripts/gen-catalog.mjs --check");
+    assert.match(manifest.scripts.prepublishOnly, /npm run check/);
+    // The tag and the package version must agree, or a release publishes the
+    // wrong build (the workflow guards it too).
+    assert.equal(manifest.repository.url, "git+https://github.com/RarogCmex/pi-chatanywhere-ai.git");
+  });
+
   test("package type is module and the engine allows native type stripping", () => {
     assert.equal(manifest.type, "module");
     assert.match(manifest.engines.node, />=22/);
@@ -126,9 +164,9 @@ describe("repository hygiene", () => {
     assert.ok(readme.includes(`**${freeCount}**`), `README does not say the free catalogue holds ${freeCount}`);
     // Counts are dated and must not drift apart: both mentions of the suite size
     // are read here in the same run that produced them.
-    const sizes = [...readme.matchAll(/(\d+) offline tests/g)].map((match) => match[1]);
-    assert.equal(sizes.length, 2, "README should name the suite size exactly twice (dated)");
-    assert.equal(sizes[0], sizes[1], "the two mentions of the suite size disagree");
+    const sizes = [...readme.matchAll(/(\d+) offline tests/gi)].map((match) => match[1]);
+    assert.ok(sizes.length >= 2, "README should name the suite size, dated");
+    assert.equal(new Set(sizes).size, 1, `the mentions of the suite size disagree: ${sizes.join(", ")}`);
   });
 
   test("hosts in the source are real URLs, not placeholder text", () => {

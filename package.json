@@ -30,7 +30,9 @@
     "typecheck": "tsc -p tsconfig.json",
     "check": "npm run typecheck && npm test",
     "catalog": "node scripts/gen-catalog.mjs",
-    "live": "node live/check.ts"
+    "live": "node live/check.ts",
+    "catalog:check": "node scripts/gen-catalog.mjs --check",
+    "prepublishOnly": "npm run check && node scripts/gen-catalog.mjs --check"
   },
   "pi": {
     "extensions": [
@@ -47,5 +49,17 @@
   },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "files": [
+    "index.ts",
+    "provider.ts",
+    "catalog.ts",
+    "models.ts",
+    "errors.ts",
+    "discovery.ts",
+    "grants.ts",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ]
 }

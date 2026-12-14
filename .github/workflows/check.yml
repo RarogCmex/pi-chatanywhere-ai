@@ -1,0 +1,82 @@
+# Typecheck + the offline suite, on every push and once a week.
+#
+# Why the weekly run: `peerDependencies` is `*` on purpose (pi's `docs/packages.md`
+# says host-provided packages are declared that way), so a new pi release is
+# loaded without any commit here and may break an assumption this plugin makes
+# about pi's internals. That is not hypothetical — a pi bump once changed how an
+# error body reaches the adapter and turned three sibling tests red. The schedule
+# is what catches that kind of drift on its own; a bump-detector that only runs
+# when someone pushes is not a detector.
+#
+# TypeScript is pinned because `npm run typecheck` calls a bare `tsc` and this
+# repo deliberately has no devDependencies (pi's packages are linked from the
+# global install by `scripts/link-pi.mjs`); without the pin the compiler would be
+# whatever happens to be on the runner.
+#
+# Only the offline suite runs here. `live/check.ts` needs a real key and spends
+# real tokens, so it is never part of CI.
+name: check
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Monday 03:17 UTC.
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: typecheck + tests (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # 22 is the floor our `engines` and pi's own floor (>=22.19) allow for
+        # native TS type stripping; 26 is where this plugin was developed.
+        node: ["22", "26"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Install the host (latest pi) and a pinned TypeScript
+        run: |
+          npm install --global @earendil-works/pi-coding-agent@latest typescript@5.9.3
+          node --version
+          npm --version
+          tsc --version
+          pi --version
+
+      - name: Link pi's packages into ./node_modules
+        run: node scripts/link-pi.mjs
+
+      - name: Print what is actually under test
+        # "Green" without the resolved host version means nothing: two global
+        # installs of pi can coexist and hold different versions at once.
+        run: |
+          node -e 'const fs=require("fs");const p=fs.realpathSync("node_modules/@earendil-works/pi-coding-agent");const a=fs.realpathSync("node_modules/@earendil-works/pi-ai");console.log("pi-coding-agent:",p,require(p+"/package.json").version);console.log("pi-ai:",a,require(a+"/package.json").version);console.log("@types/node:",require(fs.realpathSync("node_modules/@types/node")+"/package.json").version)'
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Offline suite (no-network preload, live/ excluded)
+        run: npm test
+
+      - name: The generated catalog and README table are not stale
+        run: node scripts/gen-catalog.mjs --check

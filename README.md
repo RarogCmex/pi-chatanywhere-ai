@@ -1,5 +1,10 @@
 # pi-chatanywhere-ai
 
+[![check](https://github.com/RarogCmex/pi-chatanywhere-ai/actions/workflows/check.yml/badge.svg)](https://github.com/RarogCmex/pi-chatanywhere-ai/actions/workflows/check.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![node](https://img.shields.io/badge/node-%3E%3D22.19-brightgreen.svg)](package.json)
+[![pi](https://img.shields.io/badge/pi-1.10.0-informational.svg)](package.json)
+
 A [pi](https://pi.dev) provider plugin for **ChatAnywhere** — the Chinese
 OpenAI-compatible relay (`api.chatanywhere.tech` / `api.chatanywhere.org`) that
 serves GPT, DeepSeek, Claude, Gemini, Qwen, GLM, Kimi and MiniMax ids on one key,
@@ -12,8 +17,14 @@ discovery, a free-tier picker filter, and five error rewrites that turn the
 gateway's Chinese envelopes into a cause plus an action.
 
 ```bash
-pi install /path/to/pi-chatanywhere-ai        # or: pi install npm:@rarogcmex/pi-chatanywhere-ai
-export CHATANYWHERE_API_KEY=sk-…             # or run /login chatanywhere
+pi install npm:@rarogcmex/pi-chatanywhere-ai   # published package
+# or straight from the git tag:
+pi install git:github.com/RarogCmex/pi-chatanywhere-ai@v0.1.0
+# or a local checkout, which is what development uses:
+pi install /path/to/pi-chatanywhere-ai
+
+export CHATANYWHERE_API_KEY=sk-…               # or run /login chatanywhere
+pi --list-models | grep chatanywhere           # 83 ids (30 on a free key, after a refresh)
 pi -p --model chatanywhere/gpt-4o-mini "say ok"
 ```
 
@@ -398,7 +409,7 @@ research/             archived docs, probe scripts, ledgers, composed-error evid
 
 ```bash
 node scripts/link-pi.mjs      # once: link pi's packages (gitignored)
-npm run typecheck && npm test # the definition of done (131 offline tests, 2026-12-14)
+npm run typecheck && npm test # the definition of done (133 offline tests, 2026-12-14)
 npm run catalog               # regenerate catalog.ts from research/
 npm run live [-- --billed]    # live verification
 ```
@@ -413,9 +424,39 @@ in-place replacement → `turn_end`), and a manifest/secret scanner.
 like a real key appears in the working tree, and the scanner carries a positive
 control so it cannot pass by being broken.
 
+## Releasing
+
+`package.json` is unpinned on purpose (`peerDependencies: "*"`, optional) and
+`files` keeps the publish surface to the modules pi actually loads — the test
+suite asserts both, so a stray `research/` or `secret.env` entry cannot ship.
+
+```bash
+npm run catalog:check            # generated catalog + README table are not stale
+npm run typecheck && npm test    # 133 offline tests
+git tag v0.1.0 && git push origin v0.1.0
+```
+
+The tag push runs `.github/workflows/release.yml`, which re-runs the suite, checks
+that the tag matches `package.json`, prints the tarball (`npm pack --dry-run`) and
+publishes with provenance. Two things must exist once, in the repository
+settings: an `NPM_TOKEN` secret and **Actions enabled** — a fork or a
+freshly-transferred repo has automatic workflow events disabled, so a green
+badge there means nothing until that switch is on.
+
+Commits are logical units with the evidence in the body; `CHANGELOG.md` is
+hand-written and dated by measurement, not by commit date.
+
+## License
+
+MIT (see [LICENSE](LICENSE)). This is an independent client for the ChatAnywhere
+API — not affiliated with or supported by the vendor, and shipping no vendor
+code. The key, the account, its quota and the vendor's terms of service are the
+user's responsibility; the vendor documents its free tier as personal,
+educational and non-commercial use only.
+
 ## Compatibility
 
-Written against pi **1.10.0** / pi-ai **1.10.0** (typecheck + 131 offline tests +
+Written against pi **1.10.0** / pi-ai **1.10.0** (typecheck + 133 offline tests +
 the real-pi pass above). `peerDependencies` is `*` and optional on purpose:
 compatibility is measured by typecheck and the suite against the installed host,
 not by a range that breaks on every minor. Re-derive the `detectCompat`
