@@ -17,9 +17,10 @@ discovery, a free-tier picker filter, and five error rewrites that turn the
 gateway's Chinese envelopes into a cause plus an action.
 
 ```bash
-pi install npm:@rarogcmex/pi-chatanywhere-ai   # published package
-# or straight from the git tag:
+# from the release tag (verified end to end: install → 83 ids → a real turn):
 pi install git:github.com/RarogCmex/pi-chatanywhere-ai@v0.1.0
+# or from npm, once the first npm release is published (see "Releasing"):
+pi install npm:@rarogcmex/pi-chatanywhere-ai
 # or a local checkout, which is what development uses:
 pi install /path/to/pi-chatanywhere-ai
 
@@ -438,10 +439,18 @@ git tag v0.1.0 && git push origin v0.1.0
 
 The tag push runs `.github/workflows/release.yml`, which re-runs the suite, checks
 that the tag matches `package.json`, prints the tarball (`npm pack --dry-run`) and
-publishes with provenance. Two things must exist once, in the repository
-settings: an `NPM_TOKEN` secret and **Actions enabled** — a fork or a
-freshly-transferred repo has automatic workflow events disabled, so a green
-badge there means nothing until that switch is on.
+publishes with provenance.
+
+Two things must exist once, in the repository settings: an `NPM_TOKEN` secret
+and **Actions enabled** — a fork or a freshly-transferred repo has automatic
+workflow events disabled, so a green badge there means nothing until that switch
+is on. Without `NPM_TOKEN` the release run still validates the tag, the suite and
+the tarball, and *warns* instead of publishing — so `pi install npm:…` works only
+after that secret is added and a tag is pushed again.
+
+GitHub Releases are attached to the tag (`gh release create v0.1.0 --notes-file …`);
+the notes are the "what and how it was verified" summary, not a copy of this
+README.
 
 Commits are logical units with the evidence in the body; `CHANGELOG.md` is
 hand-written and dated by measurement, not by commit date.
